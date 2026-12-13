@@ -1,16 +1,15 @@
 # Operating Systems Project — Linux System Administration, Automation, and Development Environment
 
-> **Before submitting:** replace every `[REPLACE: ...]` in `REPORT.md` with your
-> team members' real names/IDs, run everything on Ubuntu, take your own
-> screenshots there, and complete the AI-use declaration honestly (see REPORT.md).
-> Do not submit outputs you have not actually run and understood.
+**Team members:** Ahmed Ehab (224101673) · Mario Moheb Jaqub (224101675)  
+**GitHub repository:** https://github.com/blahblahbb602-prog/operating-system-project
 
 ## Layout
 
 ```
 Operating_Systems_Project/
 ├── README.md                  <- this file
-├── REPORT.md                  <- final report (fill in the [REPLACE:] parts)
+├── REPORT.md                  <- final report
+├── screenshots/               <- terminal evidence screenshots (Ubuntu)
 ├── .gitignore
 ├── scripts/                   <- Subproject 1 (six Bash scripts, Section 4)
 │   ├── 01_directory_file_management.sh    4.1 dirs/files, absolute+relative paths
@@ -71,10 +70,10 @@ configuring Git, committing, branching, merging, creating **and resolving** a
 merge conflict, and pushing/cloning to GitHub. **Never** put a password/token
 in any file in this repo; use SSH keys or GitHub's credential manager.
 
-## What this starter does NOT do for you
+## Team
 
-- It cannot create your GitHub repository (you need your own account/login).
-- Screenshots must be taken on your Ubuntu machine by you (see checklist).
-- Names, IDs, signatures and the AI declaration must be completed by your team.
+- Ahmed Ehab — ID 224101673
+- Mario Moheb Jaqub — ID 224101675
+
 This line was added during the project.
 Branch feature demo.

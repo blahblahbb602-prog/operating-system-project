@@ -6,8 +6,8 @@ in order. Take a screenshot at each `📸` marker (see `EVIDENCE_CHECKLIST.md`).
 ## 5.2 Configure Git and create a local repository
 
 ```bash
-git config --global user.name "[REPLACE: Your Name]"
-git config --global user.email "[REPLACE: you@example.com]"
+git config --global user.name "Ahmed E"
+git config --global user.email "blahblahbb602@gmail.com"
 git config --global --list          # verify
 
 git init -b main
@@ -88,14 +88,14 @@ manually, staging it with `git add`, and completing the merge with a commit.
 
 ## 5.4 Connect to GitHub: push, pull, clone
 
-1. On github.com: **New repository** → name it e.g. `operating-systems-project`
+1. On github.com: **New repository** → name it e.g. `operating-system-project`
    → do **NOT** add a README/.gitignore (repo must start empty) → Create.
 2. Copy its URL (SSH preferred). Authentication: SSH key or the system
    credential manager — **never** paste a token/password into any file.
 
 ```bash
-git remote add origin git@github.com:[REPLACE:USERNAME]/operating-systems-project.git
-# (HTTPS alternative: https://github.com/[REPLACE:USERNAME]/operating-systems-project.git)
+git remote add origin git@github.com:blahblahbb602-prog/operating-system-project.git
+# (HTTPS alternative: https://github.com/blahblahbb602-prog/operating-system-project.git)
 git remote -v
 git push -u origin main            # 📸 local commits now on GitHub
 git push origin feature-demo       # optional: push the demo branch too
@@ -108,11 +108,11 @@ teammate can clone/pull from. `push` sends local commits → remote;
 
 ```bash
 cd ..                              # leave the repo, to prove clone works
-git clone git@github.com:[REPLACE:USERNAME]/operating-systems-project.git
-cd operating-systems-project       # 📸 cloned copy with full history
+git clone git@github.com:blahblahbb602-prog/operating-system-project.git
+cd operating-system-project        # 📸 cloned copy with full history
 git log --oneline                  # same history as before
 # keep the clone only for the screenshot, then remove it if you like:
-cd .. && rm -rf operating-systems-project
+cd .. && rm -rf operating-system-project
 cd Operating_Systems_Project       # (your real folder name)
 git pull                           # 📸 'Already up to date' is a valid pull demo
 ```

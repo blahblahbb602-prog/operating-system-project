@@ -4,10 +4,10 @@
 | Item | Details |
 |---|---|
 | Course | Operating Systems |
-| Team members | [REPLACE: Student 1 name — Student ID] <br> [REPLACE: Student 2 name — Student ID] |
-| Submission date | [REPLACE: date of submission] |
-| Environment | Ubuntu Linux — [REPLACE: VM / physical machine, Ubuntu version from `lsb_release -a`] |
-| GitHub repository | [REPLACE: paste working https://github.com/USERNAME/operating-systems-project link] |
+| Team members | Ahmed Ehab — 224101673 <br> Mario Moheb Jaqub — 224101675 |
+| Submission date | 13 December 2026 |
+| Environment | Ubuntu Linux — VirtualBox VM, Ubuntu 26.04.1 LTS (resolute), verified with `lsb_release -a` |
+| GitHub repository | https://github.com/blahblahbb602-prog/operating-system-project |
 
 ---
 
@@ -48,23 +48,24 @@ merging and conflict resolution.
 - Removes exactly one designated test file, and only after a `case` safety
   check confirms its path is inside the project's own main directory.
 
-> [REPLACE: insert your Ubuntu screenshot of running this script + tree output]
+![Script 01 run on Ubuntu: absolute and relative paths, existing files kept, copy, rename, tree output, designated test file removed](screenshots/01_directory_management.png)
 
 ### 3.2 Searching and text processing — `scripts/02_search_text_processing.sh`
 
 - `find DIR -name "*.txt"` — files by name/extension.
-- `grep -r -n -i -- WORD DIR --include="*.txt"` — locates a word/pattern
+- `grep -r -n -i --include="*.txt" -- WORD DIR` — locates a word/pattern
   recursively, case-insensitively, with line numbers; a missing word is
   handled instead of failing the script.
 - `head -n 3` (first lines), `tail -n 3` (last lines), `wc` (line/word/byte
-  counts), and pipelines such as `cat DIR/*.txt | sort | uniq -c | sort -nr`
+  counts), and pipelines such as
+  `find DIR -name "*.txt" -exec cat {} + | sort | uniq -c | sort -nr`
   (duplicate line counts, most frequent first) and
   `... | tr ' ' '\n' | sort | uniq -c ...` (word frequencies via a pipe).
 - Matching files/lines are counted with `| wc -l`; all output is saved with
   `tee` to `search_report.txt`, and the script exits non-zero if the report
   is empty.
 
-> [REPLACE: insert screenshot + `cat search_report.txt`]
+![Script 02 output on Ubuntu: head/tail/wc, sort | uniq -c counts, word-frequency pipeline, report saved to search_report.txt](screenshots/02_search_text_processing.png)
 
 ### 3.3 Permissions and user/group management — `scripts/03_permissions_user_group.sh`
 
@@ -85,7 +86,7 @@ administration (`useradd`, `groupadd`, …) is **shown but not executed** unless
 running as root, because creating accounts on a shared machine is neither
 safe nor necessary — the exact `sudo` commands and their clean-up are printed.
 
-> [REPLACE: insert screenshot showing `ls -l` before/after chmod]
+![Script 03 on Ubuntu: chmod results in ls -l (644 text file, 755 executable script, 750 directory), then whoami/id/groups/who and /etc/passwd and /etc/group information](screenshots/03_permissions_user_group.png)
 
 ### 3.4 System information report — `scripts/04_system_info_report.sh`
 
@@ -104,7 +105,7 @@ Builds a report (also saved to `system_report.txt`) from:
 | `ps aux` | snapshot of running processes |
 | `id` | uid/gid/group memberships |
 
-> [REPLACE: insert screenshot / the real `system_report.txt` from your Ubuntu VM]
+![Script 04 / cat system_report.txt on Ubuntu: ps aux process list and final id section of the saved system report](screenshots/04_system_info_report.png)
 
 ### 3.5 Automated backup — `scripts/05_backup_restore.sh`
 
@@ -117,7 +118,7 @@ Builds a report (also saved to `system_report.txt`) from:
 - Missing source directory: prints an error explaining how to create it and
   exits with status 1.
 
-> [REPLACE: insert screenshot of backup + restore + the missing-directory error]
+![Script 05 on Ubuntu: date-stamped tar backup created, archive contents listed, restore succeeded, and missing source directory correctly reported as an error](screenshots/05_backup_restore.png)
 
 ### 3.6 Advanced Bash script — `scripts/06_menu_driven.sh`
 
@@ -135,7 +136,9 @@ the delete option requires typing `y`, verifies the target is a regular
 file, and removes only that single named file (`rm -f -- "$target"`, no
 recursive/force deletion of directories).
 
-> [REPLACE: insert screenshots of the menu, an invalid choice, and quitting]
+![Script 06 menu on Ubuntu, waiting for a choice](screenshots/06_menu_driven.png)
+
+![Script 06 after running the system-information task from the menu and then quitting with choice 0](screenshots/06_menu_after_task_and_quit.png)
 
 ---
 
@@ -157,14 +160,16 @@ line, so their outputs are directly comparable. `programs/run_all.sh`
 builds and runs all five and reports OK/MISSING/FAILED per tool:
 
 ```bash
-python3 hello.py "YourName"
+python3 hello.py
 gcc main.c -o c_program && ./c_program
 g++ main.cpp -o cpp_program && ./cpp_program
-javac Main.java && java Main "YourName"
+javac Main.java && java Main
 bash script.sh
 ```
 
-> [REPLACE: insert Ubuntu screenshot of `bash run_all.sh` output]
+![bash run_all.sh on Ubuntu: C, C++, Java and Bash sections each ending with finished successfully and OK](screenshots/programs_run_all.png)
+
+![Each program run individually on Ubuntu: python3 hello.py, gcc + ./c_program, g++ + ./cpp_program, javac + java Main, and bash script.sh](screenshots/programs_individual.png)
 
 ### 4.2–4.5 Git configuration, tracking changes, GitHub, branching
 
@@ -195,8 +200,19 @@ performed in order:
    is the `.git` copy on the Ubuntu machine; the **remote** is the GitHub
    copy teammates clone/pull from.
 
-> [REPLACE: insert screenshots — git log graph, conflict markers, resolved
-> file, GitHub repo page, clone folder. See docs/EVIDENCE_CHECKLIST.md]
+![Git configuration (updated to the team identity) and the amended initial commit](screenshots/git_config_and_initial_commit.png)
+
+![git status and git diff showing the README change, then staging and committing it](screenshots/git_status_diff_commit.png)
+
+![Branch feature-demo created, committed, merged back into main (fast-forward), and shown in git log --graph](screenshots/git_branch_and_merge.png)
+
+![Merge conflict in conflict_demo.txt with <<<<<<<, ======= and >>>>>>> markers showing both versions](screenshots/git_merge_conflict.png)
+
+![After resolving: All conflicts fixed but you are still merging, with the resolution staged](screenshots/git_conflict_resolved_status.png)
+
+![Merge completed: git log --graph shows the merge commit joining both branches](screenshots/git_merge_graph.png)
+
+![GitHub over SSH: successful push of main, git pull (Already up to date), clone into a clean folder, and identical git log in the clone](screenshots/git_push_pull_clone.png)
 
 ---
 
@@ -207,14 +223,25 @@ performed in order:
 | Six Bash scripts (§4.1–4.6) | `scripts/01_...sh` … `06_...sh` |
 | Python/C/C++/Java/Bash programs (§5.1) | `programs/` + `run_all.sh` output |
 | Git status/diff/log, branch/merge/conflict (§5.2–5.5) | `docs/GIT_GUIDE.md` + screenshots above |
-| GitHub repository | [REPLACE: link] |
+| GitHub repository | https://github.com/blahblahbb602-prog/operating-system-project |
 | Checklist of every screenshot to collect | `docs/EVIDENCE_CHECKLIST.md` |
 
 ## 6. Conclusion
 
-[REPLACE: 3–5 sentences in your own words — what you built, what broke while
-testing (e.g. the merge conflict, a failed backup with a missing source), and
-how you fixed it. Mention one thing you would improve.]
+We built six Bash automation scripts and example programs in Python, C, C++,
+Java and Bash, ran all of them on Ubuntu 26.04.1 LTS in a VirtualBox VM, and
+tracked the whole development with Git from the initial commit through
+branching, a deliberately created and resolved merge conflict, and pushing to
+GitHub over SSH. Two real problems occurred while testing: the package
+installation was interrupted when the internet dropped mid-download, which we
+diagnosed with `dpkg --audit` and a ping test and then fixed by simply
+re-running the install; and the first `git push` failed with "Repository not
+found" because the GitHub repository name differed by one letter, which we
+fixed by correcting the remote URL. The missing-directory backup case also
+confirmed that the backup script reports errors safely instead of deleting
+anything. One improvement would be to add automated self-tests for the
+scripts and install VirtualBox Guest Additions, which would enable shared
+folders and clipboard sharing between the host and the VM.
 
 ---
 
@@ -222,17 +249,16 @@ how you fixed it. Mention one thing you would improve.]
 
 | Declaration item | Team response |
 |---|---|
-| Did you use any LLM or AI tool? (Yes/No) | [REPLACE: Yes/No — answer truthfully] |
-| If yes, list the tools used. | [REPLACE: e.g. "OpenCode (Muse) as a coding assistant"] |
-| Did an AI tool generate any code or project content? (Yes/No) | [REPLACE: answer truthfully, e.g. "Yes — initial drafts of the scripts/report structure"] |
-| Did the team review, understand, test, and modify AI-generated material? (Yes/No) | [REPLACE: must be Yes before submitting — actually run/test/edit everything first] |
+| Did you use any LLM or AI tool? (Yes/No) | Yes |
+| If yes, list the tools used. | OpenCode (Muse Ember 1.1 Free) as a coding assistant |
+| Did an AI tool generate any code or project content? (Yes/No) | Yes — initial drafts of the Bash scripts, example programs, guides and report structure |
+| Did the team review, understand, test, and modify AI-generated material? (Yes/No) | Yes — every script and program was run and verified on Ubuntu in VirtualBox, all Git/GitHub steps (including SSH key generation, repository creation and key registration) were performed by the team on their own accounts, and errors encountered during testing (interrupted install, remote-name mismatch, quoting problems) were diagnosed and corrected by the team |
 
 ### Detailed record of AI assistance
 
 | No. | LLM / AI tool | How was it used? | Relevant chat history |
 |---|---|---|---|
-| 1 | [REPLACE: tool name] | [REPLACE: e.g. "scaffolding scripts, explaining chmod/git concepts, reviewing syntax"] | [REPLACE: paste transcript / link] |
-| 2 | | | |
+| 1 | OpenCode (Muse Ember 1.1 Free) | Scaffolding the six Bash scripts and the Python/C/C++/Java/Bash example programs; explaining chmod, text-processing, backup and Git concepts; reviewing command syntax and terminal errors; drafting the report structure, Git guide and evidence checklist; typing commands into the Ubuntu VM terminal from the host at the team's request | Conversation transcript available from the team on request |
 
 ### Student declaration
 
@@ -241,5 +267,5 @@ been disclosed, and that we understand and take responsibility for the submitted
 
 | Student name | Student ID | Signature | Date |
 |---|---|---|---|
-| [REPLACE] | [REPLACE] | | [REPLACE] |
-| [REPLACE] | [REPLACE] | | [REPLACE] |
+| Ahmed Ehab | 224101673 | | 13 December 2026 |
+| Mario Moheb Jaqub | 224101675 | | 13 December 2026 |
