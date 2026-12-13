@@ -76,3 +76,4 @@ in any file in this repo; use SSH keys or GitHub's credential manager.
 - It cannot create your GitHub repository (you need your own account/login).
 - Screenshots must be taken on your Ubuntu machine by you (see checklist).
 - Names, IDs, signatures and the AI declaration must be completed by your team.
+This line was added during the project.
