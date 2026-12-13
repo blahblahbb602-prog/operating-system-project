@@ -1,0 +1,16 @@
+# Compiled outputs (rebuilt by run_all.sh on Ubuntu)
+programs/c_program
+programs/cpp_program
+programs/*.class
+__pycache__/
+*.pyc
+
+# Generated outputs / backups from running the scripts
+backups/
+restore_test_*/
+search_report.txt
+system_report.txt
+demo_data/
+test_permissions/
+data_to_backup/
+conflict_demo.txt.orig
