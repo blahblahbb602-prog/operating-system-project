@@ -1,1 +1,2 @@
-Version from main
+Original line
+Resolved: combines main and conflict-branch versions.
